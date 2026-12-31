@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="O‘zbekistonning barcha hududlari bo‘ylab sayohat — tarixiy obidalar, tabiat va madaniyat.">
+  <title>MEROS — O‘zbekiston turizmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="top">
+  <a class="brand" href="#top"><span class="brand-mark">M</span><span>MEROS<small>O‘ZBEKISTON SAYOHATI</small></span></a>
+  <button class="menu-toggle" aria-label="Menyuni ochish">☰</button>
+  <nav class="nav-links"><a href="#top">Bosh sahifa</a><a href="#regions">Viloyatlar</a><a href="#about">Biz haqimizda</a><a href="#contact">Aloqa</a><a href="#manbalar">Manbalar</a></nav>
+  <div class="nav-actions"><button id="themeToggle" class="icon-btn" title="Rang rejimi">◐</button><a class="nav-cta" href="#regions">Sayohatni boshlash <span>↗</span></a></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-content reveal">
+    <p class="eyebrow"><span></span> QADIMIY MEROS · YANGI TAASSUROTLAR</p>
+    <h1>Har bir manzilda<br><em>bir tarix</em> yashaydi.</h1>
+    <p class="hero-copy">O‘zbekistonning betakror go‘zalligi, qadimiy shaharlari va tabiati bilan yaqindan tanishing. Sayohatingiz shu yerdan boshlanadi.</p>
+    <div class="hero-buttons"><a href="#regions" class="btn-primary">Manzillarni kashf etish <span>↗</span></a><a href="#about" class="btn-ghost">Loyiha haqida <span>↓</span></a></div>
+    <div class="hero-stats"><div><b data-stat="regions">14</b><span>hudud</span></div><i></i><div><b data-stat="attractions">51</b><span>turistik obyekt</span></div><i></i><div><b>∞</b><span>taassurot</span></div></div>
+  </div>
+  <div class="hero-note"><span>01 / 14</span><div></div><span>O‘ZBEKISTON</span></div>
+  <div class="hero-scroll">PASTGA AYLANING <span>↓</span></div>
+</section>
+
+<section class="intro section-wrap" id="about">
+  <div class="intro-label reveal"><span class="line"></span> BIZNING MEROSIMIZ</div>
+  <div class="intro-main reveal"><h2>Bir mamlakat.<br><em>Minglab hikoyalar.</em></h2><p>Moviy gumbazlardan bepoyon cho‘llargacha — O‘zbekistonning har bir hududi o‘ziga xos tarix, me’morchilik va tabiat xazinasidir. Biz sizga ularni bir joyda jamladik.</p></div>
+</section>
+
+<section class="destinations section-wrap" id="regions">
+  <div class="section-heading reveal"><div><p class="eyebrow dark"><span></span> SAYOHAT YO‘NALISHLARI</p><h2>O‘zbekiston <em>hududlari</em></h2></div><p class="section-side">O‘zingizga yoqqan viloyatni tanlang va uning<br>eng qiziqarli maskanlarini kashf eting.</p></div>
+  <div class="toolbar reveal">
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" maxlength="100" autocomplete="off" aria-label="Viloyat yoki manzilni qidirish" placeholder="Viloyat yoki manzilni qidiring..."><kbd title="Qidiruvga o‘tish: ⌘K yoki Ctrl+K">⌘ K</kbd></label>
+    <!-- "Barchasi" dan keyingi filtr tugmalari bazadagi turlardan (api/categories.php) yasaladi -->
+    <div class="filters" id="filters" role="group" aria-label="Tur bo‘yicha filtr"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Barchasi <span id="allCount">14</span></button></div>
+    <button type="button" id="favoritesOnly" class="favorites-filter" aria-pressed="false">♡ Saqlanganlar <span id="favCount">0</span></button>
+  </div>
+  <div class="region-grid" id="regionGrid" aria-live="polite" aria-busy="true">
+    <!-- Kartalar MySQL bazasidan api/regions.php orqali AJAX bilan yuklanadi (script.js → renderRegions) -->
+  </div>
+  <div class="grid-status" id="gridStatus" role="status">Hududlar yuklanmoqda…</div>
+  <p class="empty-state" id="emptyState">So‘rovingiz bo‘yicha hudud topilmadi.</p>
+</section>
+
+<section class="quote-band"><div class="quote-inner reveal"><span class="quote-mark">“</span><p>Sayohat — xaritada yangi joyni topish emas,<br><em>qalbda yangi taassurot uyg‘otishdir.</em></p><span class="quote-sign">MEROS / O‘ZBEKISTON</span></div></section>
+
+<section class="contact section-wrap" id="contact"><div class="contact-copy reveal"><p class="eyebrow dark"><span></span> BIZ BILAN BOG‘LANING</p><h2>Keyingi manzilingiz<br><em>qayer bo‘ladi?</em></h2><p>Taklif, savol yoki sayohat bo‘yicha fikringiz bormi? Bizga yozing.</p></div>
+<!-- Forma contact.php ga AJAX bilan yuboriladi; ma'lumot serverda tekshirilib, MySQL ga saqlanadi.
+     novalidate: xatolar brauzer emas, server (PHP Validator) tomonidan o'zbek tilida qaytariladi. -->
+<form class="contact-form reveal" id="contactForm" action="contact.php" method="POST" novalidate>
+  <div class="form-row">
+    <label>Ismingiz<input name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Ismingiz"><small class="field-error" data-error-for="name"></small></label>
+    <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com"><small class="field-error" data-error-for="email"></small></label>
+  </div>
+  <label><span>Qaysi hudud bo‘yicha? <span class="optional">(ixtiyoriy)</span></span>
+    <select name="region_id" id="contactRegion"><option value="">— Umumiy savol —</option></select>
+    <small class="field-error" data-error-for="region_id"></small>
+  </label>
+  <label>Xabaringiz<textarea name="message" rows="4" required minlength="10" maxlength="2000" placeholder="Xabaringizni yozing..."></textarea><small class="field-error" data-error-for="message"></small></label>
+  <!-- Spam-botlar uchun tuzoq: odamlarga ko'rinmaydi -->
+  <label class="hp-field" aria-hidden="true">Veb-sayt<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn-primary" type="submit">Xabar yuborish <span>↗</span></button>
+  <p id="formMessage" role="status" aria-live="polite"></p>
+</form></section>
+
+<section class="section-wrap" id="manbalar" style="padding-top:55px;padding-bottom:55px">
+<p class="eyebrow dark"><span></span> TEKSHIRILGAN MANBALAR</p>
+<h2 style="font-family:'Playfair Display',serif">Rasm va ma’lumot <em>manbalari</em></h2>
+<p style="font-size:12px;line-height:1.9;color:var(--muted)">Hududlar ro‘yxati O‘zbekiston rasmiy turizm portalidagi 14 hudud ma’lumoti bilan solishtirildi. Kartalardagi fotosuratlar esa nomi ko‘rsatilgan aniq joy yoki obyektga tegishli Wikimedia Commons fayllaridan olindi.</p>
+<p style="font-size:11px;line-height:2"><a href="https://uzbekistan.travel/en/i/uzbekistan-regions/" target="_blank" rel="noopener">O‘zbekiston rasmiy turizm portali — hududlar</a><br><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons — fotosuratlar va litsenziyalar</a><br><a href="SOURCES.txt">Har bir viloyat rasmi uchun alohida manba ro‘yxati</a></p>
+</section>
+</main>
+
+<footer class="footer"><a class="brand" href="#top"><span class="brand-mark">M</span><span>MEROS<small>O‘ZBEKISTON SAYOHATI</small></span></a><p>O‘zbekistonni kashf eting. Har bir hudud — alohida hikoya.</p><span>© 2026 MEROS. Barcha huquqlar himoyalangan. · <a class="footer-admin" href="admin/">Admin panel</a></span></footer>
+
+<div class="modal" id="regionModal" aria-hidden="true"><div class="modal-backdrop"></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button type="button" class="modal-close" aria-label="Yopish">×</button><div class="modal-photo"><img id="modalImage" alt=""></div><div class="modal-body"><p class="eyebrow dark" id="modalCity"></p><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-places" id="modalPlaces"></div><a href="#contact" class="btn-primary modal-link">Sayohat haqida so‘rash <span>↗</span></a></div></div></div>
+<button type="button" id="backTop" title="Yuqoriga" aria-label="Sahifa boshiga qaytish">↑</button>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="script.js"></script>
+</body></html>

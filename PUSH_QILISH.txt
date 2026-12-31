@@ -1,0 +1,29 @@
+VODIY-MEROS — YANGILANGAN LOYIHANI GITHUB'GA YUBORISH
+======================================================
+
+Bu ZIP ichidagi "Vodiy-Meros" papkasida tayyor commit bor:
+  "PHP OOP backend, MySQL bazasi va admin panel qo'shildi"
+Uni faqat GitHub'ga push qilish qoldi.
+
+1-USUL: GitHub Desktop (eng oson)
+  1. ZIP ni oching — "Vodiy-Meros" papkasi chiqadi.
+  2. GitHub Desktop → File → Add local repository →
+     "Vodiy-Meros" papkasini tanlang → Add repository.
+  3. Yuqoridagi "Push origin" tugmasini bosing.
+
+2-USUL: Terminal (git o'rnatilgan bo'lsa)
+  cd Vodiy-Meros
+  git push origin main
+
+  Login so'ralsa: GitHub akkauntingiz (adakhamjonovazilola-creator),
+  parol o'rniga GitHub "Personal access token" kiritiladi.
+
+TEKSHIRISH
+  https://github.com/adakhamjonovazilola-creator/Vodiy-Meros
+  sahifasida eng yangi commit "PHP OOP backend, MySQL bazasi va
+  admin panel qo'shildi" bo'lishi kerak.
+
+Agar push "rejected" desa: GitHub saytida shu orada boshqa o'zgarish
+qilingan. Avval "git pull" (GitHub Desktop'da "Fetch/Pull"), keyin push.
+
+XAMPP da ishga tushirish va domlaga ko'rsatish tartibi — README.md faylida.
